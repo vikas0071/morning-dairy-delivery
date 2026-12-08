@@ -30,12 +30,12 @@ class ApiClient {
       };
 
   Future<Map<String, dynamic>> get(String path) async {
-    final res = await http.get(_uri(path), headers: _headers()).timeout(const Duration(seconds: 12));
+    final res = await http.get(_uri(path), headers: _headers()).timeout(const Duration(seconds: 45));
     return _handleResponse(res);
   }
 
   Future<String> getText(String path) async {
-    final res = await http.get(_uri(path), headers: _headers()).timeout(const Duration(seconds: 12));
+    final res = await http.get(_uri(path), headers: _headers()).timeout(const Duration(seconds: 45));
     if (res.statusCode >= 400) {
       throw ApiException(res.statusCode, 'Request failed (${res.statusCode})');
     }
@@ -45,19 +45,19 @@ class ApiClient {
   Future<Map<String, dynamic>> post(String path, [Map<String, dynamic>? body]) async {
     final res = await http
         .post(_uri(path), headers: _headers(), body: jsonEncode(body ?? {}))
-        .timeout(const Duration(seconds: 12));
+        .timeout(const Duration(seconds: 45));
     return _handleResponse(res);
   }
 
   Future<Map<String, dynamic>> patch(String path, [Map<String, dynamic>? body]) async {
     final res = await http
         .patch(_uri(path), headers: _headers(), body: jsonEncode(body ?? {}))
-        .timeout(const Duration(seconds: 12));
+        .timeout(const Duration(seconds: 45));
     return _handleResponse(res);
   }
 
   Future<Map<String, dynamic>> delete(String path) async {
-    final res = await http.delete(_uri(path), headers: _headers()).timeout(const Duration(seconds: 12));
+    final res = await http.delete(_uri(path), headers: _headers()).timeout(const Duration(seconds: 45));
     return _handleResponse(res);
   }
 
