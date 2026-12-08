@@ -194,26 +194,32 @@ class ConsumerHomeTab extends StatelessWidget {
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        const Text('🔥', style: TextStyle(fontSize: 28)),
-                        const SizedBox(width: 8),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${gamification['streakCount']}-Day Delivery Streak',
-                              style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800),
+                    Expanded(
+                      child: Row(
+                        children: [
+                          const Text('🔥', style: TextStyle(fontSize: 26)),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${gamification['streakCount']}-Day Streak',
+                                  style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800),
+                                ),
+                                Text(
+                                  '${gamification['tier']} • Wallet ${formatInr(wallet['balancePaise'])}',
+                                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                                ),
+                              ],
                             ),
-                            Text(
-                              'Tier: ${gamification['tier']} • Wallet: ${formatInr(wallet['balancePaise'])}',
-                              style: const TextStyle(color: Colors.white70, fontSize: 12.5),
-                            ),
-                          ],
-                        ),
-                      ],
+                          ),
+                        ],
+                      ),
                     ),
+                    const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(
@@ -221,7 +227,7 @@ class ConsumerHomeTab extends StatelessWidget {
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
-                        '🥛 ${wallet['bottlesDue']} bottles due',
+                        '🥛 ${wallet['bottlesDue']} due',
                         style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
                       ),
                     ),
@@ -288,8 +294,10 @@ class ConsumerHomeTab extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text("Tomorrow's Delivery (${cutoff['tomorrowStr']})",
-                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                      Expanded(
+                        child: Text("Tomorrow's Delivery (${cutoff['tomorrowStr']})",
+                            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                      ),
                       TextButton.icon(
                         onPressed: onGoToCatalogue,
                         icon: const Icon(Icons.add_circle_outline, size: 18),
@@ -305,7 +313,10 @@ class ConsumerHomeTab extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('${item['emoji'] ?? '🥛'} ${item['quantity']}x ${item['name']} (${item['unit']})'),
+                              Expanded(
+                                child: Text('${item['emoji'] ?? '🥛'} ${item['quantity']}x ${item['name']} (${item['unit']})'),
+                              ),
+                              const SizedBox(width: 8),
                               Row(
                                 children: [
                                   if ((item['discountPaise'] ?? 0) > 0)
