@@ -125,7 +125,10 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Empty Glass Bottles Collected (Due: ${stop['customer_bottles_due'] ?? 0})'),
+                  Expanded(
+                    child: Text('Empty Glass Bottles Collected (Due: ${stop['customer_bottles_due'] ?? 0})'),
+                  ),
+                  const SizedBox(width: 8),
                   Row(
                     children: [
                       IconButton(
@@ -425,10 +428,13 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              '${state.offlineQueue.length} offline action(s) queued',
-                              style: const TextStyle(color: Colors.amberAccent, fontWeight: FontWeight.w700),
+                            Expanded(
+                              child: Text(
+                                '${state.offlineQueue.length} offline action(s) queued',
+                                style: const TextStyle(color: Colors.amberAccent, fontWeight: FontWeight.w700),
+                              ),
                             ),
+                            const SizedBox(width: 8),
                             FilledButton.tonal(
                               onPressed: state.isOffline || state.isSyncing
                                   ? null

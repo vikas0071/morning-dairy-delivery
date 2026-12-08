@@ -252,8 +252,10 @@ class _AdminShellState extends State<AdminShell> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("Tomorrow's Demand (${_demand?['date'] ?? ''})",
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+              Expanded(
+                child: Text("Tomorrow's Demand (${_demand?['date'] ?? ''})",
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+              ),
               TextButton.icon(onPressed: _exportCsv, icon: const Icon(Icons.copy, size: 16), label: const Text('Copy CSV')),
             ],
           ),
@@ -284,7 +286,9 @@ class _AdminShellState extends State<AdminShell> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Products (${_products.length})', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+            Expanded(
+              child: Text('Products (${_products.length})', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+            ),
             FilledButton.tonalIcon(onPressed: _openAddProduct, icon: const Icon(Icons.add), label: const Text('Add')),
           ],
         ),
