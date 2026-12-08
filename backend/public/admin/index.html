@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Morning Dairy — Admin Operations Panel</title>
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <div id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand-row">
+        <span class="brand-logo">🥛</span>
+        <div>
+          <h1>Morning Dairy</h1>
+          <p class="muted">Bengaluru Daily Operations &amp; Procurement</p>
+        </div>
+      </div>
+      <form id="loginForm" class="stack">
+        <label>
+          Admin Email or Phone
+          <input id="loginIdentifier" type="text" value="admin@morningdairy.in" required />
+        </label>
+        <label>
+          Password
+          <input id="loginPassword" type="password" value="Admin@123" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Sign In to Admin Panel</button>
+        <div id="loginError" class="error-text hidden"></div>
+      </form>
+      <div class="demo-hint">
+        Demo Admin: <code>admin@morningdairy.in</code> / <code>Admin@123</code> (or Phone <code>9880099999</code>)
+      </div>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span>🥛</span>
+        <div>
+          <strong>Morning Dairy</strong>
+          <small>Operations Hub</small>
+        </div>
+      </div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="overview">📊 Today's Status &amp; Reports</button>
+        <button class="nav-btn" data-tab="demand">📦 Tomorrow's Demand</button>
+        <button class="nav-btn" data-tab="products">🧈 Products</button>
+        <button class="nav-btn" data-tab="customers">👥 Customers &amp; Wallets</button>
+        <button class="nav-btn" data-tab="riders">🛵 Riders &amp; Routes</button>
+        <button class="nav-btn" data-tab="offers">🎁 Offers &amp; Usage</button>
+        <button class="nav-btn" data-tab="complaints">🛠️ Complaints Queue</button>
+        <button class="nav-btn" data-tab="settings">⚙️ Cutoff &amp; Lockout</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn btn-ghost">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Today's Delivery Status</h2>
+          <p id="istClock" class="muted">IST Time: --</p>
+        </div>
+        <div class="topbar-badges">
+          <span id="cutoffBadge" class="pill">--</span>
+          <span id="lockoutBadge" class="pill">--</span>
+          <button id="refreshBtn" class="btn btn-outline">↻ Refresh</button>
+        </div>
+      </header>
+
+      <section id="tabContent" class="tab-content"></section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div id="modalBox" class="modal-box"></div>
+  </div>
+
+  <script src="/admin/app.js"></script>
+</body>
+</html>
